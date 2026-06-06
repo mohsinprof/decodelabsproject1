@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskFlow — Responsive Dashboard</title>
+
+  <!-- Fonts (2 families max; using 1 family is safest) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand" aria-label="TaskFlow brand">
+        <span class="brand-mark" aria-hidden="true">TF</span>
+        <span class="brand-name">TaskFlow</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="#tasks" class="nav-link">Tasks</a>
+        <a href="#reports" class="nav-link">Reports</a>
+        <button class="btn btn-primary" id="openAddTask" type="button">
+          + Add Task
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    <div class="container layout">
+      <section class="hero" aria-labelledby="heroTitle">
+        <h1 id="heroTitle">Your work, organized.</h1>
+        <p class="muted">
+          A mobile-first, accessible responsive UI built with HTML, CSS Grid/Flexbox, and vanilla JavaScript.
+        </p>
+
+        <div class="hero-stats" role="list" aria-label="Quick stats">
+          <div class="stat" role="listitem">
+            <div class="stat-label">Total</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat" role="listitem">
+            <div class="stat-label">Done</div>
+            <div class="stat-value" id="statDone">0</div>
+          </div>
+          <div class="stat" role="listitem">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" id="statPending">0</div>
+          </div>
+        </div>
+      </section>
+
+      <article class="content" aria-labelledby="tasksTitle">
+        <div class="content-head">
+          <h2 id="tasksTitle">Tasks</h2>
+
+          <div class="filters" role="group" aria-label="Task filters">
+            <button class="chip is-active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="pending" type="button">Pending</button>
+            <button class="chip" data-filter="done" type="button">Done</button>
+          </div>
+        </div>
+
+        <section class="grid" id="taskGrid" aria-label="Task cards">
+          <!-- Cards inserted by JS -->
+        </section>
+
+        <p class="empty" id="emptyState" hidden>
+          No tasks yet. Click “Add Task” to create one.
+        </p>
+      </article>
+
+      <aside class="side" aria-labelledby="sideTitle">
+        <h2 id="sideTitle">Notes</h2>
+        <p class="muted">
+          This panel becomes stacked under the grid on mobile (mobile-first).
+        </p>
+
+        <div class="panel">
+          <h3 class="panel-title">Accessibility checklist</h3>
+          <ul>
+            <li>Semantic landmarks: header/nav/main/article/aside/footer</li>
+            <li>Keyboard-friendly buttons</li>
+            <li>Visible focus styles</li>
+            <li>Color contrast + readable typography</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <small>DecodeLabs Internship Program — Project 1</small>
+      
+    </div>
+  </footer>
+
+  <!-- Modal (simple, accessible enough for internship level) -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="closeModal" tabindex="-1"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Add Task</h2>
+
+      <form id="taskForm">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input id="taskTitle" name="title" type="text" required minlength="3" placeholder="e.g., Build responsive layout" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Priority</span>
+          <select id="taskPriority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+
+        <div class="modal-actions">
+          <button class="btn" type="button" id="cancelAdd">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
