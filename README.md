@@ -13,11 +13,3 @@ Includes basic interactivity: add tasks, mark done/pending, filter, and remove.
 - ✅ Semantic landmarks: header/nav/main/article/aside/footer
 - ✅ Basic accessibility: skip link, focus styles, readable typography
 
-## How to Run
-Option 1 (simple):
-- Open `index.html` in your browser.
-
-Option 2 (recommended with Live Server):
-- Open the folder in VS Code
-- Install “Live Server” extension
-- Right-click `index.html` → “Open with Live Server”
